@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "l32-rr-check"
+version = "0.1.0"
+description = "Check one saved L32 line for a 16-bit preference and four decimal locator octets."
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["dns", "l32", "ilnp", "locator", "rfc6742", "presentation"]
+
+[project.scripts]
+l32-rr-check = "l32_rr_check.cli:main"
+
+[project.urls]
+Repository = "https://github.com/bde-labs/l32-rr-check"
+Issues = "https://github.com/bde-labs/l32-rr-check/issues"
+
+[tool.setuptools]
+packages = ["l32_rr_check"]
