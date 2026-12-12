@@ -1,0 +1,478 @@
+[
+  {
+    "name": "clean-type",
+    "input": "L32 10 198.51.100.20\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "clean-bare",
+    "input": "10 198.51.100.20\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "clean-no-lf",
+    "input": "L32 10 198.51.100.20",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "lowercase-type",
+    "input": "l32 10 198.51.100.20\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-zero",
+    "input": "L32 0 0.0.0.0\n",
+    "exit": 0,
+    "stdout": "preference: 0\nlocator: 0.0.0.0\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-max",
+    "input": "L32 65535 255.255.255.255\n",
+    "exit": 0,
+    "stdout": "preference: 65535\nlocator: 255.255.255.255\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-zeros",
+    "input": "L32 00010 198.51.100.20\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-00000",
+    "input": "L32 00000 198.51.100.20\n",
+    "exit": 0,
+    "stdout": "preference: 0\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-zeros",
+    "input": "L32 10 198.051.100.020\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-010",
+    "input": "L32 10 010.000.000.008\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 10.0.0.8\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-0255",
+    "input": "L32 10 000.000.000.0255\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 0.0.0.255\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-00000",
+    "input": "L32 10 00000.00000.00000.00000\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 0.0.0.0\n",
+    "stderr": ""
+  },
+  {
+    "name": "spaces",
+    "input": "  L32 \t  10   198.51.100.20 \t\n",
+    "exit": 0,
+    "stdout": "preference: 10\nlocator: 198.51.100.20\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-foo",
+    "input": "FOO 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-lone",
+    "input": "FOO\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-a",
+    "input": "A\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-in",
+    "input": "IN L32 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-l3",
+    "input": "L3 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-l320",
+    "input": "L320 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "bad-type-digit-first",
+    "input": "3L2 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "lone-type",
+    "input": "L32\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing-locator",
+    "input": "L32 10\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing-pref",
+    "input": "L32 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "bare-pref",
+    "input": "10\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "empty",
+    "input": "",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "spaces-only",
+    "input": " \t \n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "locator-only",
+    "input": "198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "extra-token",
+    "input": "L32 10 198.51.100.20 1\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "second-l32",
+    "input": "L32 L32 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "later-l32",
+    "input": "10 L32 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "owner-line",
+    "input": "host IN L32 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-type\n",
+    "stderr": ""
+  },
+  {
+    "name": "dotted-owner",
+    "input": "name.test IN L32 10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "paren",
+    "input": "(L32 10 198.51.100.20)\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "paren-end",
+    "input": "L32 10 198.51.100.20)\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "paren-and-foo",
+    "input": "(FOO 10 198.51.100.20)\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "plus-pref",
+    "input": "L32 +10 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "minus-pref",
+    "input": "L32 -1 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-65536",
+    "input": "L32 65536 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-99999",
+    "input": "L32 99999 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-six",
+    "input": "L32 065535 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-letter",
+    "input": "L32 10a 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "pref-wins",
+    "input": "L32 65536 198.51.100.256\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "extra-bad-pref",
+    "input": "L32 65536 198.51.100.20 extra\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "space-in-locator",
+    "input": "L32 10 198.51.100. 20\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-256",
+    "input": "L32 10 198.51.100.256\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-0256",
+    "input": "L32 10 198.51.100.0256\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-00256",
+    "input": "L32 10 0.0.0.00256\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-six",
+    "input": "L32 10 198.51.100.000256\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-empty",
+    "input": "L32 10 198.51.100.\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-short",
+    "input": "L32 10 198.51.100\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-five",
+    "input": "L32 10 198.51.100.20.1\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "double-dot",
+    "input": "L32 10 198..100.20\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "leading-dot",
+    "input": "L32 10 .51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-letter",
+    "input": "L32 10 198.51.100.2a\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "octet-plus",
+    "input": "L32 10 198.51.100.+1\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "shorthand",
+    "input": "L32 10 198.51\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "ipv6",
+    "input": "L32 10 2001:db8::1\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon-extra",
+    "input": "L32 10 198.51.100.20 ; note\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon-glued",
+    "input": "L32 10 198.51.100.20;note\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "semicolon-lone",
+    "input": ";\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "backslash",
+    "input": "L32 10 198.51.100.20\\032\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "backslash-extra",
+    "input": "L32 10 198.51.100.20 \\032\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "two-lines",
+    "input": "L32 10 198.51.100.20\n\n",
+    "exit": 1,
+    "stdout": "error extra-line\n",
+    "stderr": ""
+  },
+  {
+    "name": "marker-locator",
+    "input": "L32 10 MARKER.1.2.3\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  },
+  {
+    "name": "marker-pref",
+    "input": "L32 MARKER 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "fullwidth-digit",
+    "input": "L32 \uff11 198.51.100.20\n",
+    "exit": 1,
+    "stdout": "error bad-preference\n",
+    "stderr": ""
+  },
+  {
+    "name": "kelvin-alone",
+    "input": "\u212a\n",
+    "exit": 1,
+    "stdout": "error bad-shape\n",
+    "stderr": ""
+  },
+  {
+    "name": "micro-locator",
+    "input": "L32 10 198.51.100.\u00b5\n",
+    "exit": 1,
+    "stdout": "error bad-locator\n",
+    "stderr": ""
+  }
+]
